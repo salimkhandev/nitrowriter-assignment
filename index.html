@@ -269,7 +269,9 @@
         padding: 6rem 2rem 4rem;
         position: relative;
         overflow: hidden;
-        background: linear-gradient(180deg, #f8f9fd 0%, #ffffff 100%);
+        background:
+          linear-gradient(180deg, rgba(248, 249, 253, 0.92) 0%, rgba(255, 255, 255, 0.88) 100%),
+          url('imagehome.jpg') center / cover no-repeat;
       }
       .hero::before {
         content: '';
@@ -386,6 +388,26 @@
       /* ============================================
        FEATURES
     ============================================ */
+      .features-showcase {
+        margin-top: 4rem;
+        position: relative;
+        width: 100%;
+        max-width: 1000px;
+        margin-left: auto;
+        margin-right: auto;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        box-shadow:
+          0 20px 60px rgba(108, 92, 231, 0.12),
+          0 0 0 1px rgba(108, 92, 231, 0.06);
+      }
+      .features-showcase img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: var(--radius-lg);
+      }
+
       .features-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -453,8 +475,99 @@
       }
 
       /* ============================================
+       COMPARISON TABLE
+    ============================================ */
+      .comparison-table-wrapper {
+        overflow-x: auto;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        background: var(--bg-card);
+      }
+      .comparison-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+        min-width: 640px;
+      }
+      .comparison-table th,
+      .comparison-table td {
+        padding: 0.85rem 1.2rem;
+        text-align: center;
+        border-bottom: 1px solid var(--border-light);
+      }
+      .comparison-table thead th {
+        font-weight: 700;
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+        background: var(--bg-alt);
+        border-bottom: 2px solid var(--border);
+        white-space: nowrap;
+      }
+      .comparison-table thead th:first-child {
+        text-align: left;
+      }
+      .comparison-table thead th.col-nitro {
+        background: var(--primary-bg);
+        color: var(--primary);
+      }
+      .comparison-table td.feature-name {
+        text-align: left;
+        font-weight: 600;
+        color: var(--text);
+        white-space: nowrap;
+      }
+      .comparison-table td.yes {
+        color: var(--accent);
+        font-weight: 600;
+      }
+      .comparison-table td.no {
+        color: var(--text-dim);
+      }
+      .comparison-table td.partial {
+        color: #f39c12;
+      }
+      .comparison-table tbody tr:last-child td {
+        border-bottom: none;
+      }
+      .comparison-table tbody tr:hover {
+        background: var(--bg-alt);
+      }
+      .comparison-table tbody tr:hover td.col-nitro,
+      .comparison-table tbody tr:hover td.col-nitro {
+        background: rgba(108, 92, 231, 0.04);
+      }
+      .comparison-cta {
+        text-align: center;
+        margin-top: 3rem;
+      }
+      .comparison-cta p {
+        font-size: 1.15rem;
+        color: var(--text-secondary);
+        margin-bottom: 1.2rem;
+      }
+
+      /* ============================================
        PRICING
     ============================================ */
+      #pricing .section {
+        position: relative;
+        background:
+          radial-gradient(ellipse at 20% 50%, rgba(108, 92, 231, 0.06) 0%, transparent 60%),
+          radial-gradient(ellipse at 80% 50%, rgba(0, 184, 148, 0.05) 0%, transparent 60%),
+          linear-gradient(180deg, var(--bg-alt) 0%, #ffffff 100%);
+        border-radius: var(--radius-lg);
+      }
+      #pricing .section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: var(--gradient-1);
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      }
       .pricing-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -874,6 +987,9 @@
           font-size: 0.95rem;
           margin-bottom: 2rem;
         }
+        .features-showcase {
+          margin-top: 2.5rem;
+        }
         .features-grid {
           gap: 1rem;
         }
@@ -962,6 +1078,7 @@
       <div class="nav-links" id="navLinks">
         <a class="active" onclick="navigate('home')">Home</a>
         <a onclick="navigate('features')">Features</a>
+        <a onclick="navigate('comparison')">Comparison</a>
         <a onclick="navigate('pricing')">Pricing</a>
         <a onclick="navigate('about')">About</a>
         <a onclick="navigate('contact')">Contact</a>
@@ -1005,6 +1122,7 @@
             <div class="label">Faster Formatting</div>
           </div>
         </div>
+
       </div>
     </section>
 
@@ -1086,6 +1204,130 @@
               inline image handling and positioning.
             </p>
           </div>
+        </div>
+
+        <div class="features-showcase">
+          <img src="image.png" alt="NitroWriter vs other editors — frustration-free document editing" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+       PAGE: COMPARISON
+  ============================================ -->
+    <section class="page" id="comparison">
+      <div class="section">
+        <h2 class="section-title">
+          NitroWriter <span class="highlight">vs.</span> Other Editors
+        </h2>
+        <p class="section-subtitle">
+          See how NitroWriter stacks up against traditional document editors across the features
+          that matter most.
+        </p>
+
+        <div class="comparison-table-wrapper">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th></th>
+                <th class="col-other">Google Docs</th>
+                <th class="col-other">Microsoft Word</th>
+                <th class="col-other">Notion</th>
+                <th class="col-nitro">NitroWriter</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="feature-name">AI Writing Assistance</td>
+                <td class="no">Limited</td>
+                <td class="no">Copilot (paid)</td>
+                <td class="no">AI add-on</td>
+                <td class="yes">Built-in, unlimited</td>
+              </tr>
+              <tr>
+                <td class="feature-name">Multi-Provider AI</td>
+                <td class="no">—</td>
+                <td class="no">—</td>
+                <td class="no">—</td>
+                <td class="yes">3+ providers</td>
+              </tr>
+              <tr>
+                <td class="feature-name">Visual Drag & Drop</td>
+                <td class="no">—</td>
+                <td class="partial">Complex</td>
+                <td class="no">Blocks only</td>
+                <td class="yes">Full visual editor</td>
+              </tr>
+              <tr>
+                <td class="feature-name">PDF Export Fidelity</td>
+                <td class="partial">Often breaks</td>
+                <td class="yes">Good</td>
+                <td class="no">Limited</td>
+                <td class="yes">99.9% fidelity</td>
+              </tr>
+              <tr>
+                <td class="feature-name">DOCX Export</td>
+                <td class="yes">Good</td>
+                <td class="yes">Native</td>
+                <td class="no">—</td>
+                <td class="yes">Flawless</td>
+              </tr>
+              <tr>
+                <td class="feature-name">Inline AI Editing</td>
+                <td class="no">—</td>
+                <td class="no">—</td>
+                <td class="no">—</td>
+                <td class="yes">Select & transform</td>
+              </tr>
+              <tr>
+                <td class="feature-name">AI Fallback System</td>
+                <td class="no">—</td>
+                <td class="no">—</td>
+                <td class="no">—</td>
+                <td class="yes">Automatic failover</td>
+              </tr>
+              <tr>
+                <td class="feature-name">Image/Media Embedding</td>
+                <td class="yes">Basic</td>
+                <td class="yes">Advanced</td>
+                <td class="yes">Basic</td>
+                <td class="yes">Full support</td>
+              </tr>
+              <tr>
+                <td class="feature-name">Ready Templates</td>
+                <td class="no">Limited</td>
+                <td class="partial">Many (complex)</td>
+                <td class="yes">Good</td>
+                <td class="yes">Pro designs</td>
+              </tr>
+              <tr>
+                <td class="feature-name">Export Formats</td>
+                <td class="partial">PDF, DOCX</td>
+                <td class="partial">PDF, DOCX</td>
+                <td class="no">PDF, Markdown</td>
+                <td class="yes">PDF, DOCX, HTML</td>
+              </tr>
+              <tr>
+                <td class="feature-name">Free Tier</td>
+                <td class="yes">Yes</td>
+                <td class="no">Paid only</td>
+                <td class="yes">Limited</td>
+                <td class="yes">Generous free plan</td>
+              </tr>
+              <tr>
+                <td class="feature-name">Frustration-Free UX</td>
+                <td class="no">❌</td>
+                <td class="no">❌</td>
+                <td class="partial">⚠️</td>
+                <td class="yes">✅ Designed for you</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="comparison-cta">
+          <p>Ready to experience the difference?</p>
+          <button class="btn btn-primary" onclick="navigate('pricing')">Try NitroWriter Free →</button>
         </div>
       </div>
     </section>
@@ -1373,7 +1615,7 @@
       // ---- Handle hash-based deep links ----
       function checkHash() {
         var hash = window.location.hash.replace('#', '');
-        if (hash && ['home', 'features', 'pricing', 'about', 'contact'].indexOf(hash) !== -1) {
+        if (hash && ['home', 'features', 'comparison', 'pricing', 'about', 'contact'].indexOf(hash) !== -1) {
           navigate(hash);
         }
       }
